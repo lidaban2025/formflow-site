@@ -3,65 +3,238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FormFlow — Approval Workflow for Google Forms™</title>
+    <title>FormFlow AI | Approval Workflow Copilot for Google Forms</title>
+    <meta name="description" content="FormFlow AI turns Google Forms submissions into approval workflows with AI summaries, risk signals, routing hints, and spreadsheet tracking.">
+    <link rel="canonical" href="https://formsuite.dev/formflow/">
+    <link rel="icon" type="image/png" href="icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="FormFlow AI | Approval Workflow Copilot for Google Forms">
+    <meta property="og:description" content="Add AI summaries, risk signals, and approval routing hints to Google Forms approval workflows.">
+    <meta property="og:url" content="https://formsuite.dev/formflow/">
+    <meta property="og:image" content="https://formsuite.dev/formflow/icon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="FormFlow AI | Approval Workflow Copilot for Google Forms">
+    <meta name="twitter:description" content="AI-assisted approval workflows for Google Forms teams that need faster reviews and cleaner handoffs.">
+    <meta name="twitter:image" content="https://formsuite.dev/formflow/icon.png">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.7; color: #333; background: #fafafa; }
-        .container { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
-        h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; color: #1a1a1a; }
-        h2 { font-size: 20px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; color: #1a1a1a; }
-        p { font-size: 15px; margin-bottom: 12px; }
-        ul { padding-left: 24px; margin-bottom: 16px; }
-        li { margin-bottom: 6px; font-size: 15px; }
-        a { color: #4285f4; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .hero { text-align: center; padding: 48px 0 32px; }
-        .hero h1 { font-size: 32px; }
-        .hero p { font-size: 17px; color: #666; margin-top: 8px; }
-        .links { margin-top: 32px; }
-        .links a { display: inline-block; margin: 0 12px 8px 0; padding: 8px 16px; background: #f0f0f0; border-radius: 6px; font-size: 14px; }
-        .links a:hover { background: #e0e0e0; text-decoration: none; }
-        .dev-info { margin-top: 40px; padding: 24px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; }
-        .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #e0e0e0; font-size: 13px; color: #999; text-align: center; }
-        .trademark { font-size: 12px; color: #999; margin-top: 24px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background: linear-gradient(180deg, #f4f7f3 0%, #ffffff 45%);
+            color: #1f2b1f;
+            line-height: 1.65;
+        }
+        .shell { max-width: 1100px; margin: 0 auto; padding: 28px 20px 72px; }
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        .nav a { color: #215c45; text-decoration: none; }
+        .hero, .panel, .cta {
+            background: rgba(255,255,255,0.92);
+            border: 1px solid #d8e5db;
+            border-radius: 22px;
+            box-shadow: 0 18px 44px rgba(31, 78, 52, 0.08);
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: 1.25fr 0.9fr;
+            gap: 18px;
+            padding: 34px;
+            margin-bottom: 18px;
+        }
+        .eyebrow {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #e4efe7;
+            color: #1f5f46;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        h1 {
+            font-size: 3rem;
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+            margin-bottom: 14px;
+            color: #173c2c;
+        }
+        .hero p {
+            font-size: 1.02rem;
+            color: #4b5e52;
+            max-width: 670px;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+        .btn-primary { background: #215c45; color: #fff; }
+        .btn-secondary { background: #f7fbf8; color: #215c45; border-color: #cfe0d4; }
+        .hero-card {
+            background: linear-gradient(160deg, #18372a 0%, #215c45 100%);
+            color: #fff;
+            border-radius: 18px;
+            padding: 20px;
+        }
+        .hero-card h2 { font-size: 1.15rem; margin-bottom: 12px; }
+        .hero-card ul { padding-left: 18px; }
+        .hero-card li { margin-bottom: 8px; color: rgba(255,255,255,0.92); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        .panel { padding: 22px; }
+        .panel h2 {
+            font-size: 1.38rem;
+            margin-bottom: 10px;
+            color: #173c2c;
+            letter-spacing: -0.02em;
+        }
+        .panel p, .panel li { color: #516456; font-size: 0.95rem; }
+        .panel ul, .panel ol { padding-left: 20px; }
+        .panel li { margin-bottom: 8px; }
+        .metric {
+            padding: 16px;
+            border-radius: 16px;
+            background: #f7fbf8;
+            border: 1px solid #deebe1;
+        }
+        .metric strong {
+            display: block;
+            color: #173c2c;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        .cta {
+            padding: 24px 26px;
+            background: linear-gradient(135deg, #eef7f1 0%, #ffffff 78%);
+        }
+        .cta strong {
+            display: block;
+            font-size: 1.15rem;
+            color: #173c2c;
+            margin-bottom: 8px;
+        }
+        .small { font-size: 0.88rem; color: #637568; }
+        .footer {
+            margin-top: 22px;
+            text-align: center;
+            color: #738578;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; }
+            .grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2.35rem; }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="hero">
-            <h1>FormFlow</h1>
-            <p>Approval Workflow for Google Forms™</p>
-        </div>
-
-        <p>FormFlow is a Google Forms™ Editor Add-on that transforms form submissions into configurable multi-level approval workflows. Approvers receive email notifications and can approve or reject requests via a web interface, with status tracked in Google Sheets™.</p>
-
-        <h2>Features</h2>
-        <ul>
-            <li>Multi-level sequential approval chains</li>
-            <li>One-click Approve/Reject via email links</li>
-            <li>Automatic status tracking in Google Sheets™</li>
-            <li>Overdue reminders and auto-expire</li>
-            <li>Secure UUID-based approval links with Google account verification</li>
-            <li>All data stays in your own Google Workspace — no external servers</li>
-        </ul>
-
-        <div class="links">
-            <a href="privacy-policy.html">Privacy Policy</a>
-            <a href="terms-of-service.html">Terms of Service</a>
+    <div class="shell">
+        <nav class="nav">
+            <a href="index.html"><strong>FormFlow AI</strong></a>
             <a href="support.html">Support</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="../index.html">FormSuite home</a>
+        </nav>
+
+        <section class="hero">
+            <div>
+                <div class="eyebrow">Google Forms add-on</div>
+                <h1>Turn every form response into an approval-ready decision brief.</h1>
+                <p>FormFlow AI adds approval summaries, risk signals, and routing hints to Google Forms workflows so managers do not open a submission cold. Teams still keep the process inside Google Forms, Gmail, and Sheets, but reviews get faster and cleaner.</p>
+                <div class="actions">
+                    <a class="btn btn-primary" href="mailto:lidaban2025@gmail.com?subject=FormFlow%20AI%20Pilot">Book an AI pilot</a>
+                    <a class="btn btn-secondary" href="support.html">See setup guide</a>
+                </div>
+                <p class="small" style="margin-top:12px;">Best fit: internal requests, procurement approvals, finance reviews, admissions routing, HR sign-off flows.</p>
+            </div>
+            <div class="hero-card">
+                <h2>What the AI layer does</h2>
+                <ul>
+                    <li>Writes a compact summary for approvers before they open the full request.</li>
+                    <li>Flags urgency, amount, finance, and legal-style risk hints.</li>
+                    <li>Suggests when a second reviewer or a finance/legal step may be needed.</li>
+                    <li>Keeps the workflow inside your Google Workspace instead of another portal.</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="grid">
+            <section class="panel metric">
+                <strong>FormFlow Core</strong>
+                <p>Sequential approval levels, approver emails, review actions, and status tracking in Google Sheets.</p>
+            </section>
+            <section class="panel metric">
+                <strong>AI Copilot Layer</strong>
+                <p>AI summary, risk signals, and routing notes that help reviewers decide faster with less context switching.</p>
+            </section>
+            <section class="panel metric">
+                <strong>Pilot Motion</strong>
+                <p>We can position it as an internal approval copilot for teams already running requests in Google Forms.</p>
+            </section>
         </div>
 
-        <div class="dev-info">
-            <h2>Developer Information</h2>
-            <p><strong>Developer:</strong> FormFlow Team</p>
-            <p><strong>Contact:</strong> <a href="mailto:lidaban2025@gmail.com">lidaban2025@gmail.com</a></p>
-            <p><strong>Location:</strong> Independent developer</p>
-            <p>FormFlow is developed and maintained by an independent developer focused on building productivity tools for Google Workspace™.</p>
+        <section class="panel">
+            <h2>Why this sells better than a plain approval add-on</h2>
+            <ul>
+                <li>Most approval tools help route the work. FormFlow AI helps reviewers understand the work.</li>
+                <li>Approvers see a summary first instead of scanning the whole submission every time.</li>
+                <li>Operations teams can pilot the AI layer without replacing their existing Google Forms process.</li>
+                <li>The best offer is not “install our add-on.” It is “cut approval review time in your existing workflow.”</li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <h2>Good pilot targets for manual outreach</h2>
+            <ul>
+                <li>Teams that already run budget, travel, procurement, admissions, or HR requests through Google Forms.</li>
+                <li>Schools and bootcamps that route applications or exception approvals by email today.</li>
+                <li>Ops managers who complain that reviewers ignore or delay form-based requests.</li>
+                <li>Internal tooling owners who want a small AI win without buying a full workflow platform.</li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <h2>What to offer on the call</h2>
+            <ol>
+                <li>One live demo on the customer’s own approval form.</li>
+                <li>A 7-day pilot with one approval flow and one approver group.</li>
+                <li>A before/after review-time comparison using real submissions.</li>
+                <li>A monthly retainer or annual plan after the pilot if the workflow sticks.</li>
+            </ol>
+        </section>
+
+        <section class="cta">
+            <strong>Need the exact pitch?</strong>
+            Email <a href="mailto:lidaban2025@gmail.com">lidaban2025@gmail.com</a> with the subject line <em>FormFlow AI pilot</em> and we can frame the rollout around one concrete approval queue first.
+        </section>
+
+        <div class="footer">
+            Google Forms, Google Sheets, and Google Workspace are trademarks of Google LLC. FormFlow is not affiliated with or endorsed by Google.
         </div>
-
-        <p class="trademark">Google Forms, Google Sheets, and Google Workspace are trademarks of Google LLC. FormFlow is not affiliated with or endorsed by Google.</p>
-
-        <div class="footer">&copy; 2026 FormFlow. All rights reserved.</div>
     </div>
 </body>
 </html>
